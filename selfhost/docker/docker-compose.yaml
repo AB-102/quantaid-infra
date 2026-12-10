@@ -62,7 +62,7 @@ services:
     restart: unless-stopped
 
   cloudflared:
-    image: cloudflare/cloudflared:2026.11.2
+    image: cloudflare/cloudflared:2026.12.0
     profiles: [ "tunnel" ]
     # When stopped, cloudflared takes no new requests and waits for the ones in flight. AI requests can take
     # up to the proxy's 120 s, so it waits 125 s, and Docker waits 130 s before killing it (its default is 10 s).
@@ -130,7 +130,7 @@ services:
     restart: unless-stopped
 
   blackbox-exporter:
-    image: prom/blackbox-exporter:v0.29.1
+    image: prom/blackbox-exporter:v0.30.0
     profiles: [ "monitoring" ]
     volumes:
       # Shared with the VM route; this template contains no Jinja
