@@ -44,7 +44,7 @@ services:
     restart: unless-stopped
 
   proxy:
-    image: nginx:1.31.10-alpine
+    image: nginx:1.31.11-alpine
     # proxy.conf sends it as the X-Served-By header
     hostname: ${SERVED_BY:?set SERVED_BY in host.env}
     ports:
@@ -78,7 +78,7 @@ services:
     restart: unless-stopped
 
   prometheus:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     profiles: [ "monitoring" ]
     ports:
       - "127.0.0.1:9090:9090"
@@ -88,7 +88,7 @@ services:
     restart: unless-stopped
 
   grafana:
-    image: grafana/grafana:13.3.2
+    image: grafana/grafana:13.4.0
     profiles: [ "monitoring" ]
     ports:
       - "127.0.0.1:3000:3000"
@@ -147,7 +147,7 @@ services:
 
   # Run daily by quantaid-backup.timer, not by `docker compose up`
   backup:
-    image: mongo:9.0.8
+    image: mongo:9.0.9
     profiles: [ "backup" ]
     command: [ "sh", "/backup.sh" ]
     environment:
